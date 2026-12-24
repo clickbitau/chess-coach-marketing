@@ -1,16 +1,21 @@
 /* Shared by the website, the admin panel and server.mjs. No dependencies. */
 globalThis.CMS = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const SAFE_LINK = /^(https:\/\/|mailto:|[a-z-]+\.html(#[\w-]+)?$)/i;
+  const SAFE_LINK =
+    /^(https:\/\/|mailto:|\/([a-z0-9-]+)?(#[\w-]+)?$|\/?[a-z0-9-]+\.html(#[\w-]+)?$)/i;
   const SAFE_IMG =
     /^(img\/[\w-]+\.(webp|png|jpe?g|svg)|logo\.svg|uploads\/[a-f0-9]{16,64}\.(webp|png|jpg|gif)|\/_blob\/[\w-]{8,64})$/;
+  const cleanLink = (url) => {
+    const m = /^\/?([a-z0-9-]+)\.html(#[\w-]+)?$/i.exec(url);
+    return m ? (m[1].toLowerCase() === 'index' ? '/' : '/' + m[1]) + (m[2] || '') : url;
+  };
 
   /* Legal pages are written in plain text: "## Heading", "- list item", **bold**, [text](link). */
   const inline = (s) =>
     esc(s)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, text, url) =>
-        SAFE_LINK.test(url) ? `<a href="${url}">${text}</a>` : text
+        SAFE_LINK.test(url) ? `<a href="${cleanLink(url)}">${text}</a>` : text
       );
   const md = (src) =>
     String(src)

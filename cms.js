@@ -119,7 +119,7 @@
     (async () => {
       if (!(await window.claude?.use?.('assets'))) return;
       const a = document.createElement('a');
-      a.href = 'admin.html';
+      a.href = '/admin';
       a.textContent = 'Edit this site';
       a.className = 'edit';
       document.querySelector('.copy')?.append(a);
