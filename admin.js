@@ -37,7 +37,7 @@
     ['Computer', 1366, 860],
   ];
   const KEY = 'cc-admin-draft';
-  const file = (p) => (p === 'index' ? 'index' : p) + '.html';
+  const file = (p) => (p === 'index' ? '/' : '/' + p);
   let store,
     live,
     draft,
@@ -121,8 +121,7 @@
       return ($('gateMsg').textContent =
         "This copy of the website can't save changes. Start it with server.mjs, as the README explains.");
     }
-    if (!s.ready)
-      return ($('gateMsg').textContent = 'Set ADMIN_PASSWORD on the server, then start it again.');
+    if (!s.ready) return ($('gateMsg').textContent = s.why);
     store = server;
     $('out').hidden = false;
     if (s.signedIn) return open();

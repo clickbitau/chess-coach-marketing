@@ -9,7 +9,10 @@
     />
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="admin.css" />
   </head>
@@ -27,13 +30,13 @@
             Sign in
           </button>
         </form>
-        <a href="index.html">Back to the website</a>
+        <a href="/">Back to the website</a>
       </div>
     </div>
     <div id="app" hidden>
       <header class="bar">
         <strong>Website admin</strong><span id="state" role="status">All changes saved</span
-        ><a class="lnk site" href="index.html">View website</a
+        ><a class="lnk site" href="/">View website</a
         ><button class="lnk" id="out" type="button" hidden>Sign out</button
         ><button class="btn alt" id="discard" type="button" hidden>Discard</button
         ><button class="btn" id="save" type="button" disabled>Save<i>&nbsp;changes</i></button>

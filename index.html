@@ -3,7 +3,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Chess Coach by ClickBIT</title>
+    <title>Chess Coach | Meet the move you missed</title>
     <meta
       content="Home page of Chess Coach, a phone and web app that helps people improve at chess. It explains the app in three steps, shows real phone screens and store badges, lists the comfort features and links to pages on the coach, puzzles, opponents and privacy. Clean white marketing page with a blue chess board."
       name="claude:search"
@@ -13,7 +13,18 @@
       content="Play a human-like bot or Stockfish, see the move you missed and turn it into a puzzle. No account, no ads."
       name="description"
     />
-    <link href="logo.svg" rel="icon" type="image/svg+xml" />
+    <link rel="canonical" href="https://chess.clickbit.com.au/" />
+    <meta property="og:title" content="Chess Coach | Meet the move you missed" />
+    <meta
+      property="og:description"
+      content="Play a human-like bot or Stockfish, see the move you missed and turn it into a puzzle. No account, no ads."
+    />
+    <meta property="og:url" content="https://chess.clickbit.com.au/" />
+    <meta property="og:site_name" content="Chess Coach" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link as="font" crossorigin="" href="fonts/anybody.woff2" rel="preload" type="font/woff2" />
     <link href="style.css" rel="stylesheet" />
     <style>
@@ -186,7 +197,7 @@
     </svg>
     <header>
       <div class="wrap top">
-        <a class="logo" href="index.html"
+        <a class="logo" href="/"
           ><img alt="" data-i="logo" height="38" src="logo.svg" width="38" /><span
             data-t="site-b946eaf3"
             >Chess Coach</span
@@ -194,22 +205,22 @@
         >
         <nav aria-label="Main" style="display: contents">
           <ul>
-            <li><a data-t="site-a8cbabe5" href="coach.html">Coach</a></li>
-            <li><a data-t="site-bf9b4eec" href="puzzles.html">Puzzles</a></li>
-            <li><a data-t="site-3acd3e37" href="opponents.html">Opponents</a></li>
-            <li><a data-t="site-c5f29bb3" href="privacy.html">Privacy</a></li>
+            <li><a data-t="site-a8cbabe5" href="/coach">Coach</a></li>
+            <li><a data-t="site-bf9b4eec" href="/puzzles">Puzzles</a></li>
+            <li><a data-t="site-3acd3e37" href="/opponents">Opponents</a></li>
+            <li><a data-t="site-c5f29bb3" href="/privacy">Privacy</a></li>
           </ul>
         </nav>
-        <a class="btn" data-t="site-801ab246" href="download.html">Download</a>
+        <a class="btn" data-t="site-801ab246" href="/download">Download</a>
       </div>
     </header>
     <main>
       <section class="wrap hero">
         <div>
-          <h1 data-t="index-1ab75618">Get better at chess by fixing your own mistakes</h1>
+          <h1 data-t="index-1ab75618">Meet the move you missed</h1>
           <p class="lead" data-t="index-8411bb58">
-            Chess Coach shows you the move you missed, then turns it into a puzzle so you find it
-            next time.
+            Chess Coach finds the turning points in your own games and turns them into puzzles, so
+            you play the right move next time.
           </p>
           <div class="acts">
             <a
@@ -221,13 +232,13 @@
             ><a class="btn alt" data-t="index-192187a8" href="#how">See how it works</a>
           </div>
           <div class="stores">
-            <a data-link="ios" data-none="download.html" href="download.html"
+            <a data-link="ios" data-none="/download" href="/download"
               ><img
                 alt="Download on the App Store"
                 height="52"
                 src="img/app-store.svg"
                 width="156" /></a
-            ><a data-link="android" data-none="download.html" href="download.html"
+            ><a data-link="android" data-none="/download" href="/download"
               ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
             /></a>
           </div>
@@ -390,7 +401,7 @@
         <div class="wrap sec">
           <h2 data-t="index-48355040">What's in the app</h2>
           <div class="get">
-            <a href="coach.html"
+            <a href="/coach"
               ><svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#q"></use></svg
               ><span
                 ><u data-t="index-a8cbabe5">Coach</u><br /><span data-t="index-979f5973"
@@ -398,7 +409,7 @@
                 ></span
               ></a
             >
-            <a href="puzzles.html"
+            <a href="/puzzles"
               ><svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#n"></use></svg
               ><span
                 ><u data-t="index-bf9b4eec">Puzzles</u><br /><span data-t="index-0e82d4fd"
@@ -406,7 +417,7 @@
                 ></span
               ></a
             >
-            <a href="opponents.html"
+            <a href="/opponents"
               ><svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#r"></use></svg
               ><span
                 ><u data-t="index-3acd3e37">Opponents</u><br /><span data-t="index-f28eaa04"
@@ -414,7 +425,7 @@
                 ></span
               ></a
             >
-            <a href="privacy.html"
+            <a href="/privacy"
               ><svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#k"></use></svg
               ><span
                 ><u data-t="index-c5f29bb3">Privacy</u><br /><span data-t="index-65437329"
@@ -497,14 +508,21 @@
       <div class="wrap">
         <h2 data-t="site-1a3277a4">Ready for your first game?</h2>
         <div class="acts" style="align-items: center">
+          <a
+            class="btn"
+            data-link="web"
+            data-t="site-play-online"
+            href="https://chesscoach.clickbit.com.au"
+            >Play in your browser</a
+          >
           <div class="stores">
-            <a data-link="ios" data-none="download.html" href="download.html"
+            <a data-link="ios" data-none="/download" href="/download"
               ><img
                 alt="Download on the App Store"
                 height="52"
                 src="img/app-store.svg"
                 width="156" /></a
-            ><a data-link="android" data-none="download.html" href="download.html"
+            ><a data-link="android" data-none="/download" href="/download"
               ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
             /></a>
           </div>
@@ -515,13 +533,13 @@
       <div aria-hidden="true" class="edge"></div>
       <div class="wrap ft">
         <div class="fb">
-          <a class="logo" href="index.html"
+          <a class="logo" href="/"
             ><img alt="" data-i="logo" height="44" src="logo.svg" width="44" /><span
               data-t="site-b946eaf3"
               >Chess Coach</span
             ></a
           >
-          <p data-t="site-aae968a1">Play a game, see what you missed and find it next time.</p>
+          <p data-t="site-aae968a1">Meet the move you missed.</p>
         </div>
         <div>
           <h2 data-t="site-bbaff128">Contact</h2>
@@ -531,11 +549,11 @@
         <nav aria-label="Legal">
           <h2 data-t="site-a10a9bcd">Legal</h2>
           <ul>
-            <li><a data-t="site-56c34c64" href="privacy-policy.html">Privacy policy</a></li>
-            <li><a data-t="site-b5b7b6c5" href="terms.html">Terms of use</a></li>
-            <li><a data-t="site-597b56e5" href="cookies.html">Cookies</a></li>
-            <li><a data-t="site-21e4164b" href="licences.html">Licences</a></li>
-            <li><a data-t="site-e0e4fc62" href="accessibility.html">Accessibility</a></li>
+            <li><a data-t="site-56c34c64" href="/privacy-policy">Privacy policy</a></li>
+            <li><a data-t="site-b5b7b6c5" href="/terms">Terms of use</a></li>
+            <li><a data-t="site-597b56e5" href="/cookies">Cookies</a></li>
+            <li><a data-t="site-21e4164b" href="/licences">Licences</a></li>
+            <li><a data-t="site-e0e4fc62" href="/accessibility">Accessibility</a></li>
           </ul>
         </nav>
       </div>

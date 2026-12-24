@@ -1,0 +1,4 @@
+data/
+.git
+.dockbit
+node_modules
