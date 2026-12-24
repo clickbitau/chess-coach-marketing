@@ -1,0 +1,481 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Opponents | Chess Coach</title>
+    <meta
+      content="The opponents page of the Chess Coach website. Four full-width rows, each led by a chess piece, describe the ways to play: human-like bots, Stockfish, a friend, or free play. Two rows have a small control to try, a rating picker and a level slider."
+      name="claude:search"
+    />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="Chess Coach: Opponents." name="description" />
+    <link href="logo.svg" rel="icon" type="image/svg+xml" />
+    <link as="font" crossorigin="" href="fonts/anybody.woff2" rel="preload" type="font/woff2" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+      .in {
+        display: grid;
+        gap: 18px;
+        padding-block: clamp(32px, 4vw, 56px) 36px;
+      }
+      .row {
+        border-top: 1px solid var(--line);
+      }
+      .row:nth-of-type(even) {
+        background: var(--pale);
+      }
+      .row .wrap {
+        display: grid;
+        grid-template-columns: 120px 1fr 1.1fr;
+        gap: 20px clamp(24px, 4vw, 56px);
+        align-items: center;
+        padding-block: 44px;
+      }
+      .row .wrap > .pc {
+        width: 120px;
+        height: 120px;
+      }
+      .row h2 {
+        margin-bottom: 10px;
+      }
+      .ans {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .ans li {
+        display: grid;
+        grid-template-columns: 36px 1fr 48px;
+        gap: 10px;
+        align-items: center;
+        line-height: 1;
+      }
+      .ans i {
+        height: 20px;
+        background: var(--d);
+        width: var(--v);
+        transition: width 0.3s;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        accent-color: var(--ink);
+        cursor: pointer;
+      }
+      .code {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        max-width: 420px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .code span {
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        font:
+          800 clamp(24px, 3vw, 36px)/1 Anybody,
+          sans-serif;
+        background: var(--l);
+      }
+      .code span:nth-child(even) {
+        background: var(--d);
+      }
+      @media (max-width: 820px) {
+        .row .wrap {
+          grid-template-columns: 72px 1fr;
+          align-items: start;
+          padding-block: 34px;
+        }
+        .row .wrap > .pc {
+          width: 72px;
+          height: 72px;
+        }
+        .row .wrap > div:last-child:not(:nth-child(2)) {
+          grid-column: 1/-1;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="opponents">
+    <svg aria-hidden="true" height="0" style="position: absolute" width="0">
+      <defs>
+        <g id="base"><rect height="6" rx="3" width="34" x="15" y="51"></rect></g>
+        <symbol id="p" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M27 30H37C37 40 42 44 44 51H20C22 44 27 40 27 30Z"></path>
+            <circle cx="32" cy="22" r="9.5"></circle>
+            <use href="#base"></use>
+          </g>
+        </symbol>
+        <symbol id="r" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M16 12H24.5V18H28V12H36V18H39.5V12H48V25L42 29V42L46 51H18L22 42V29L16 25Z"
+            ></path>
+            <use href="#base"></use>
+            <path d="M22 29H42" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="n" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M21 51H47V48C47 36 44.5 26 38 18.5L37 11L32 15.5L25 17.5L13.5 30.5L16.5 35.5L25 32L29.5 33.5C24 38.5 21 44 21 51Z"
+            ></path>
+            <use href="#base"></use>
+            <circle cx="28.3" cy="22.5" fill="var(--pe)" r="1.9" stroke="none"></circle>
+          </g>
+        </symbol>
+        <symbol id="b" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M32 14C41 20 45 26 45 32C45 37 42 40 38 42L42 51H22L26 42C22 40 19 37 19 32C19 26 23 20 32 14Z"
+            ></path>
+            <circle cx="32" cy="10.5" r="3.6"></circle>
+            <use href="#base"></use>
+            <path
+              d="M34 21L29 31"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2.6"
+            ></path>
+            <path d="M26 42H38" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="q" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M10 21L20 33L20.5 14L28.5 30L32 12L35.5 30L43.5 14L44 33L54 21L46 51H18Z"
+            ></path>
+            <circle cx="10" cy="19" r="2.8"></circle>
+            <circle cx="20.5" cy="12.5" r="2.8"></circle>
+            <circle cx="32" cy="10" r="2.8"></circle>
+            <circle cx="43.5" cy="12.5" r="2.8"></circle>
+            <circle cx="54" cy="19" r="2.8"></circle>
+            <use href="#base"></use>
+            <path d="M19.5 43H44.5" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="k" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M30 5H34V9H38V13H34V19H30V13H26V9H30Z"></path>
+            <path
+              d="M32 18C36 18 38 20 38 24C46 19 54 24 53 31C52 38 46 42 45 51H19C18 42 12 38 11 31C10 24 18 19 26 24C26 20 28 18 32 18Z"
+            ></path>
+            <use href="#base"></use>
+            <path
+              d="M19 43H45M32 24V36"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2"
+            ></path>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="index.html"
+          ><img alt="" data-i="logo" height="38" src="logo.svg" width="38" /><span
+            data-t="site-b946eaf3"
+            >Chess Coach</span
+          ></a
+        >
+        <nav aria-label="Main" style="display: contents">
+          <ul>
+            <li><a data-t="site-a8cbabe5" href="coach.html">Coach</a></li>
+            <li><a data-t="site-bf9b4eec" href="puzzles.html">Puzzles</a></li>
+            <li>
+              <a aria-current="page" data-t="site-3acd3e37" href="opponents.html">Opponents</a>
+            </li>
+            <li><a data-t="site-c5f29bb3" href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+        <a class="btn" data-t="site-801ab246" href="download.html">Download</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap in">
+        <h1 data-t="opponents-119305e5">Four ways to play</h1>
+        <p class="lead" data-t="opponents-14c257df">
+          Pick a bot at your level, invite a friend or explore on your own.
+        </p>
+      </section>
+      <section class="row">
+        <div class="wrap">
+          <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#n"></use></svg>
+          <div>
+            <h2 data-t="opponents-8189632c">Human-like bot</h2>
+            <p data-t="opponents-af583f1b">
+              Plays the way real people do, mistakes included. Choose a rating from 1100 to 1900.
+              Needs a connection.
+            </p>
+          </div>
+          <div>
+            <p data-t="opponents-7d3e570b" id="rl" style="font-weight: 700; margin-bottom: 8px">
+              How it answers when you open with e4
+            </p>
+            <div aria-labelledby="rl" class="chips" id="chips" role="radiogroup"></div>
+            <ul class="ans" id="ans"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <div class="wrap">
+          <svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#r"></use></svg>
+          <div>
+            <h2 data-t="opponents-0c962eec">Stockfish</h2>
+            <p data-t="opponents-d89b374f">
+              One of the strongest chess engines there is, with 20 levels. Runs on your device, so
+              it works offline.
+            </p>
+          </div>
+          <div>
+            <label for="level" id="lv" style="font-weight: 700">Level 6: Casual</label
+            ><input id="level" max="20" min="1" type="range" value="6" />
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <div class="wrap">
+          <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#b"></use></svg>
+          <div>
+            <h2 data-t="opponents-22c4733a">A friend</h2>
+            <p data-t="opponents-09b9262b">
+              Create a game and send your friend the code. The coach starts off for both of you, and
+              if one of you turns it on, the other is told.
+            </p>
+          </div>
+          <div>
+            <p data-t="opponents-7aa08c40" style="font-weight: 700; margin-bottom: 8px">
+              All they need is a code like this
+            </p>
+            <div aria-label="Sample game code K7QH4M" class="code" role="img">
+              <span>K</span><span>7</span><span>Q</span><span>H</span><span>4</span><span>M</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="row">
+        <div class="wrap">
+          <svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#p"></use></svg>
+          <div>
+            <h2 data-t="opponents-1209d863">Free play</h2>
+            <p data-t="opponents-b20e7905">
+              Move both sides yourself with the coach beside you. You can also import a game you
+              played somewhere else.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="pale">
+        <div class="wrap sec duo">
+          <div>
+            <h2 data-t="opponents-e4f27033">Playing a friend, step by step</h2>
+            <ul class="fl">
+              <li>
+                <b data-t="opponents-c6a00f13">Invite</b
+                ><span data-t="opponents-4e826d38">Share the code from your phone in one tap</span>
+              </li>
+              <li>
+                <b data-t="opponents-79cf3965">No sign-up</b
+                ><span data-t="opponents-6d6adc06">They type the code and a name if they like</span>
+              </li>
+              <li>
+                <b data-t="opponents-647308c2">Fair help</b
+                ><span data-t="opponents-c5d56bd7"
+                  >Two hints each, and both of you see when one is used</span
+                >
+              </li>
+              <li>
+                <b data-t="opponents-36498004">No secret coach</b
+                ><span data-t="opponents-5c4b72dc"
+                  >A message pops up if either of you turns it on</span
+                >
+              </li>
+              <li>
+                <b data-t="opponents-6572284b">Draw, resign, rematch</b
+                ><span data-t="opponents-bd637982">Everything you'd do at a real board</span>
+              </li>
+              <li>
+                <b data-t="opponents-68639b70">Lost connection?</b
+                ><span data-t="opponents-c4665fae">Come back to the game and carry on</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pair">
+            <figure class="ph">
+              <div>
+                <img
+                  alt="The invite screen with a six-character game code"
+                  data-i="invite"
+                  decoding="async"
+                  height="1387"
+                  loading="lazy"
+                  src="img/invite.webp"
+                  width="640"
+                />
+              </div>
+            </figure>
+            <figure class="ph">
+              <div>
+                <img
+                  alt="The game on your phone, showing that Sam turned the coach on"
+                  data-i="friend"
+                  decoding="async"
+                  height="1387"
+                  loading="lazy"
+                  src="img/friend.webp"
+                  width="640"
+                />
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="wrap sec">
+        <h2 data-t="opponents-1d9a4589">In every game</h2>
+        <ul class="fl" style="margin-top: 28px">
+          <li>
+            <b data-t="opponents-aad42ca6">Play white, black or random</b
+            ><span data-t="opponents-a1475808">Your choice before each game</span>
+          </li>
+          <li>
+            <b data-t="opponents-5fe1069f">Flip the board</b
+            ><span data-t="opponents-19d3a049">See it from the other side</span>
+          </li>
+          <li>
+            <b data-t="opponents-bffee433">Captured pieces</b
+            ><span data-t="opponents-50f41828">Always visible next to each player</span>
+          </li>
+          <li>
+            <b data-t="opponents-0f2399ad">Leave any time</b
+            ><span data-t="opponents-050bace5"
+              >Games against bots are saved so you can finish them later</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+    <section class="end">
+      <div class="wrap">
+        <h2 data-t="site-1a3277a4">Ready for your first game?</h2>
+        <div class="acts" style="align-items: center">
+          <div class="stores">
+            <a data-link="ios" data-none="download.html" href="download.html"
+              ><img
+                alt="Download on the App Store"
+                height="52"
+                src="img/app-store.svg"
+                width="156" /></a
+            ><a data-link="android" data-none="download.html" href="download.html"
+              ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
+            /></a>
+          </div>
+          <a class="btn alt" data-t="site-b514d021" href="privacy.html">Next: privacy</a>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div aria-hidden="true" class="edge"></div>
+      <div class="wrap ft">
+        <div class="fb">
+          <a class="logo" href="index.html"
+            ><img alt="" data-i="logo" height="44" src="logo.svg" width="44" /><span
+              data-t="site-b946eaf3"
+              >Chess Coach</span
+            ></a
+          >
+          <p data-t="site-aae968a1">Play a game, see what you missed and find it next time.</p>
+        </div>
+        <div>
+          <h2 data-t="site-bbaff128">Contact</h2>
+          <p data-t="site-a8238959">Questions or ideas? Write to us.</p>
+          <p><a data-email="" href="mailto:info@clickbit.com.au">info@clickbit.com.au</a></p>
+        </div>
+        <nav aria-label="Legal">
+          <h2 data-t="site-a10a9bcd">Legal</h2>
+          <ul>
+            <li><a data-t="site-56c34c64" href="privacy-policy.html">Privacy policy</a></li>
+            <li><a data-t="site-b5b7b6c5" href="terms.html">Terms of use</a></li>
+            <li><a data-t="site-597b56e5" href="cookies.html">Cookies</a></li>
+            <li><a data-t="site-21e4164b" href="licences.html">Licences</a></li>
+            <li><a data-t="site-e0e4fc62" href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap copy">
+        <p data-t="site-6ffd2b3c">© 2026 ClickBIT. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      {
+        const D = {
+            1100: [
+              ['e5', 58],
+              ['c5', 8],
+              ['d5', 10],
+              ['e6', 8],
+              ['c6', 6],
+            ],
+            1300: [
+              ['e5', 52],
+              ['c5', 11],
+              ['d5', 10],
+              ['e6', 9],
+              ['c6', 7],
+            ],
+            1500: [
+              ['e5', 45],
+              ['c5', 16],
+              ['d5', 10],
+              ['e6', 10],
+              ['c6', 8],
+            ],
+            1700: [
+              ['e5', 37],
+              ['c5', 21],
+              ['d5', 10],
+              ['e6', 11],
+              ['c6', 9],
+            ],
+            1900: [
+              ['e5', 26],
+              ['c5', 29],
+              ['d5', 8],
+              ['e6', 13],
+              ['c6', 11],
+            ],
+          },
+          $ = (id) => document.getElementById(id);
+        $('chips').innerHTML = Object.keys(D)
+          .map(
+            (r, i) =>
+              `<label><input type="radio" name="r" id="r${r}" value="${r}" ${i ? '' : 'checked'}><span>${r}</span></label>`
+          )
+          .join('');
+        const ans = (r) =>
+          ($('ans').innerHTML = D[r]
+            .slice(0, 3)
+            .map(
+              ([m, p]) =>
+                `<li><span>${m}</span><i style="--v:${p * 1.6}%"></i><span>${p}%</span></li>`
+            )
+            .join(''));
+        $('chips').onchange = (e) => ans(e.target.value);
+        ans(document.querySelector('#chips :checked').value);
+        const lv = () => {
+          const n = +$('level').value;
+          $('lv').textContent =
+            `Level ${n}: ${n <= 3 ? 'Beginner' : n <= 7 ? 'Casual' : n <= 12 ? 'Club' : n <= 16 ? 'Advanced' : 'Master'}`;
+        };
+        $('level').oninput = lv;
+        lv();
+      }
+    </script>
+    <script src="cms-core.js"></script>
+    <script src="cms.js"></script>
+  </body>
+</html>

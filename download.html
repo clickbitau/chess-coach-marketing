@@ -1,0 +1,326 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Get Chess Coach</title>
+    <meta
+      content="The download page of the Chess Coach website. Three clear rows offer the browser version, iPhone and iPad, and Android. Common questions about sign-up, ratings, offline use and moving games sit below in one column."
+      name="claude:search"
+    />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="Chess Coach: Get Chess Coach." name="description" />
+    <link href="logo.svg" rel="icon" type="image/svg+xml" />
+    <link as="font" crossorigin="" href="fonts/anybody.woff2" rel="preload" type="font/woff2" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+      .in {
+        display: grid;
+        gap: 18px;
+        padding-block: clamp(32px, 4vw, 56px) 32px;
+      }
+      .opt {
+        padding-bottom: clamp(52px, 7vw, 92px);
+      }
+      .opt article {
+        display: grid;
+        grid-template-columns: 76px 1fr auto;
+        gap: 12px 24px;
+        align-items: center;
+        padding: 24px;
+        border-top: 1px solid var(--line);
+      }
+      .opt article:first-child {
+        background: var(--pale);
+        border: 0;
+        border-radius: 6px;
+      }
+      .opt .pc {
+        width: 76px;
+        height: 76px;
+      }
+      .wait {
+        display: block;
+        margin-top: 6px;
+        text-align: center;
+      }
+      .faq {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 24px clamp(28px, 5vw, 72px);
+      }
+      details {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        padding: 17px 0;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      details p {
+        padding-bottom: 20px;
+      }
+      @media (max-width: 860px) {
+        .opt.duo {
+          grid-template-columns: 1fr !important;
+        }
+      }
+      @media (max-width: 700px) {
+        .opt article {
+          grid-template-columns: 56px 1fr;
+          padding: 20px 14px;
+        }
+        .opt .pc {
+          width: 56px;
+          height: 56px;
+        }
+        .opt article > :last-child {
+          grid-column: 2;
+          justify-self: start;
+        }
+        .faq {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="download">
+    <svg aria-hidden="true" height="0" style="position: absolute" width="0">
+      <defs>
+        <g id="base"><rect height="6" rx="3" width="34" x="15" y="51"></rect></g>
+        <symbol id="p" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M27 30H37C37 40 42 44 44 51H20C22 44 27 40 27 30Z"></path>
+            <circle cx="32" cy="22" r="9.5"></circle>
+            <use href="#base"></use>
+          </g>
+        </symbol>
+        <symbol id="r" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M16 12H24.5V18H28V12H36V18H39.5V12H48V25L42 29V42L46 51H18L22 42V29L16 25Z"
+            ></path>
+            <use href="#base"></use>
+            <path d="M22 29H42" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="n" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M21 51H47V48C47 36 44.5 26 38 18.5L37 11L32 15.5L25 17.5L13.5 30.5L16.5 35.5L25 32L29.5 33.5C24 38.5 21 44 21 51Z"
+            ></path>
+            <use href="#base"></use>
+            <circle cx="28.3" cy="22.5" fill="var(--pe)" r="1.9" stroke="none"></circle>
+          </g>
+        </symbol>
+        <symbol id="b" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M32 14C41 20 45 26 45 32C45 37 42 40 38 42L42 51H22L26 42C22 40 19 37 19 32C19 26 23 20 32 14Z"
+            ></path>
+            <circle cx="32" cy="10.5" r="3.6"></circle>
+            <use href="#base"></use>
+            <path
+              d="M34 21L29 31"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2.6"
+            ></path>
+            <path d="M26 42H38" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="q" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M10 21L20 33L20.5 14L28.5 30L32 12L35.5 30L43.5 14L44 33L54 21L46 51H18Z"
+            ></path>
+            <circle cx="10" cy="19" r="2.8"></circle>
+            <circle cx="20.5" cy="12.5" r="2.8"></circle>
+            <circle cx="32" cy="10" r="2.8"></circle>
+            <circle cx="43.5" cy="12.5" r="2.8"></circle>
+            <circle cx="54" cy="19" r="2.8"></circle>
+            <use href="#base"></use>
+            <path d="M19.5 43H44.5" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="k" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M30 5H34V9H38V13H34V19H30V13H26V9H30Z"></path>
+            <path
+              d="M32 18C36 18 38 20 38 24C46 19 54 24 53 31C52 38 46 42 45 51H19C18 42 12 38 11 31C10 24 18 19 26 24C26 20 28 18 32 18Z"
+            ></path>
+            <use href="#base"></use>
+            <path
+              d="M19 43H45M32 24V36"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2"
+            ></path>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="index.html"
+          ><img alt="" data-i="logo" height="38" src="logo.svg" width="38" /><span
+            data-t="site-b946eaf3"
+            >Chess Coach</span
+          ></a
+        >
+        <nav aria-label="Main" style="display: contents">
+          <ul>
+            <li><a data-t="site-a8cbabe5" href="coach.html">Coach</a></li>
+            <li><a data-t="site-bf9b4eec" href="puzzles.html">Puzzles</a></li>
+            <li><a data-t="site-3acd3e37" href="opponents.html">Opponents</a></li>
+            <li><a data-t="site-c5f29bb3" href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+        <a aria-current="page" class="btn" data-t="site-801ab246" href="download.html">Download</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap in">
+        <h1 data-t="download-c7631ec1">Get Chess Coach</h1>
+        <p class="lead" data-t="download-c8d935d3">
+          Open it and play. There's nothing to sign up for.
+        </p>
+      </section>
+      <section class="wrap opt duo one">
+        <div style="gap: 0">
+          <article>
+            <svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#q"></use></svg>
+            <div>
+              <h2 data-t="download-ef15fd2f">Browser</h2>
+              <p data-t="download-f70b5a80">Works on phones and computers. Nothing to install.</p>
+            </div>
+            <div>
+              <a
+                class="btn"
+                data-link="web"
+                data-t="download-1b70a40f"
+                href="https://chesscoach.clickbit.com.au"
+                >Play now</a
+              >
+            </div>
+          </article>
+          <article>
+            <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#n"></use></svg>
+            <div>
+              <h2 data-t="download-a9a30ade">iPhone and iPad</h2>
+              <p data-t="download-6a63424a">iOS 15 or later</p>
+            </div>
+            <div>
+              <a class="bg" data-link="ios"
+                ><img
+                  alt="Download on the App Store"
+                  height="52"
+                  src="img/app-store.svg"
+                  width="156" /></a
+              ><span class="wait note" data-t="download-e809ba4e">Link coming soon</span>
+            </div>
+          </article>
+          <article>
+            <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#r"></use></svg>
+            <div>
+              <h2 data-t="download-e84e30b9">Android</h2>
+              <p data-t="download-798a2301">Android 7 or later</p>
+            </div>
+            <div>
+              <a class="bg" data-link="android"
+                ><img
+                  alt="Get it on Google Play"
+                  height="52"
+                  src="img/google-play.svg"
+                  width="175" /></a
+              ><span class="wait note" data-t="download-e809ba4e">Link coming soon</span>
+            </div>
+          </article>
+        </div>
+        <figure class="ph">
+          <div>
+            <img
+              alt="The Chess Coach start screen on a phone"
+              data-i="home"
+              decoding="async"
+              height="1387"
+              loading="lazy"
+              src="img/home.webp"
+              width="640"
+            />
+          </div>
+        </figure>
+      </section>
+      <section class="pale">
+        <div class="wrap sec faq">
+          <h2 data-t="download-7f94eb81">Common questions</h2>
+          <div>
+            <details open="">
+              <summary data-t="download-4600994f">
+                I don't know my rating. Where do I start?
+              </summary>
+              <p data-t="download-e607af90">
+                Start with the 1100 bot. If you win comfortably, go up a step.
+              </p>
+            </details>
+            <details>
+              <summary data-t="download-1ec4b324">Does it work offline?</summary>
+              <p data-t="download-24c06b5e">
+                Mostly. Stockfish, puzzles, reviews and the coach's engine arrows work anywhere. The
+                human-like bot and friend games need a connection.
+              </p>
+            </details>
+            <details>
+              <summary data-t="download-9e922137">Can I bring games from another site?</summary>
+              <p data-t="download-b9477dc9">
+                Yes. Import them as a PGN file, the standard format for chess games.
+              </p>
+            </details>
+            <details>
+              <summary data-t="download-21120f9a">What if I get a new phone?</summary>
+              <p data-t="download-c2fc6eeb">
+                Your games live only on your device, and uninstalling the app deletes them. Export
+                them first, then import the file on your new phone.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div aria-hidden="true" class="edge"></div>
+      <div class="wrap ft">
+        <div class="fb">
+          <a class="logo" href="index.html"
+            ><img alt="" data-i="logo" height="44" src="logo.svg" width="44" /><span
+              data-t="site-b946eaf3"
+              >Chess Coach</span
+            ></a
+          >
+          <p data-t="site-aae968a1">Play a game, see what you missed and find it next time.</p>
+        </div>
+        <div>
+          <h2 data-t="site-bbaff128">Contact</h2>
+          <p data-t="site-a8238959">Questions or ideas? Write to us.</p>
+          <p><a data-email="" href="mailto:info@clickbit.com.au">info@clickbit.com.au</a></p>
+        </div>
+        <nav aria-label="Legal">
+          <h2 data-t="site-a10a9bcd">Legal</h2>
+          <ul>
+            <li><a data-t="site-56c34c64" href="privacy-policy.html">Privacy policy</a></li>
+            <li><a data-t="site-b5b7b6c5" href="terms.html">Terms of use</a></li>
+            <li><a data-t="site-597b56e5" href="cookies.html">Cookies</a></li>
+            <li><a data-t="site-21e4164b" href="licences.html">Licences</a></li>
+            <li><a data-t="site-e0e4fc62" href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap copy">
+        <p data-t="site-6ffd2b3c">© 2026 ClickBIT. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="cms-core.js"></script>
+    <script src="cms.js"></script>
+  </body>
+</html>

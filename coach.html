@@ -1,0 +1,498 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Coach | Chess Coach</title>
+    <meta
+      content="The coach page of the Chess Coach website. A large chess board on the left shows two arrows; on the right a visitor picks a rating to compare what players at that level choose with the recommended move. Below is a short key to the arrow colors."
+      name="claude:search"
+    />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="Chess Coach: Coach." name="description" />
+    <link href="logo.svg" rel="icon" type="image/svg+xml" />
+    <link as="font" crossorigin="" href="fonts/anybody.woff2" rel="preload" type="font/woff2" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+      .co {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        padding-block: clamp(32px, 4vw, 56px);
+      }
+      .co > div:last-child {
+        display: grid;
+        gap: 22px;
+      }
+      .mv {
+        display: grid;
+        gap: 0;
+      }
+      .mv li {
+        display: grid;
+        grid-template-columns: 34px 1fr auto;
+        gap: 14px;
+        align-items: center;
+        padding: 16px 0;
+        border-top: 1px solid var(--line);
+        line-height: 1.35;
+      }
+      .mv svg {
+        width: 34px;
+        height: 20px;
+      }
+      .mv b {
+        font:
+          800 26px/1 Anybody,
+          sans-serif;
+      }
+      #why {
+        min-height: 4.7em;
+      }
+      .kk {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 28px clamp(28px, 5vw, 72px);
+      }
+      .kk li {
+        display: grid;
+        grid-template-columns: 84px 1fr;
+        gap: 22px;
+        align-items: center;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      .kk svg {
+        width: 84px;
+        height: 40px;
+      }
+      @media (max-width: 700px) {
+        .co,
+        .kk {
+          grid-template-columns: 1fr;
+        }
+        .co > div:last-child {
+          order: -1;
+        }
+        #why {
+          min-height: 0;
+        }
+        .kk li {
+          grid-template-columns: 56px 1fr;
+        }
+        .kk svg {
+          width: 56px;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="coach">
+    <svg aria-hidden="true" height="0" style="position: absolute" width="0">
+      <defs>
+        <g id="base"><rect height="6" rx="3" width="34" x="15" y="51"></rect></g>
+        <symbol id="p" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M27 30H37C37 40 42 44 44 51H20C22 44 27 40 27 30Z"></path>
+            <circle cx="32" cy="22" r="9.5"></circle>
+            <use href="#base"></use>
+          </g>
+        </symbol>
+        <symbol id="r" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M16 12H24.5V18H28V12H36V18H39.5V12H48V25L42 29V42L46 51H18L22 42V29L16 25Z"
+            ></path>
+            <use href="#base"></use>
+            <path d="M22 29H42" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="n" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M21 51H47V48C47 36 44.5 26 38 18.5L37 11L32 15.5L25 17.5L13.5 30.5L16.5 35.5L25 32L29.5 33.5C24 38.5 21 44 21 51Z"
+            ></path>
+            <use href="#base"></use>
+            <circle cx="28.3" cy="22.5" fill="var(--pe)" r="1.9" stroke="none"></circle>
+          </g>
+        </symbol>
+        <symbol id="b" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M32 14C41 20 45 26 45 32C45 37 42 40 38 42L42 51H22L26 42C22 40 19 37 19 32C19 26 23 20 32 14Z"
+            ></path>
+            <circle cx="32" cy="10.5" r="3.6"></circle>
+            <use href="#base"></use>
+            <path
+              d="M34 21L29 31"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2.6"
+            ></path>
+            <path d="M26 42H38" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="q" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M10 21L20 33L20.5 14L28.5 30L32 12L35.5 30L43.5 14L44 33L54 21L46 51H18Z"
+            ></path>
+            <circle cx="10" cy="19" r="2.8"></circle>
+            <circle cx="20.5" cy="12.5" r="2.8"></circle>
+            <circle cx="32" cy="10" r="2.8"></circle>
+            <circle cx="43.5" cy="12.5" r="2.8"></circle>
+            <circle cx="54" cy="19" r="2.8"></circle>
+            <use href="#base"></use>
+            <path d="M19.5 43H44.5" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="k" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M30 5H34V9H38V13H34V19H30V13H26V9H30Z"></path>
+            <path
+              d="M32 18C36 18 38 20 38 24C46 19 54 24 53 31C52 38 46 42 45 51H19C18 42 12 38 11 31C10 24 18 19 26 24C26 20 28 18 32 18Z"
+            ></path>
+            <use href="#base"></use>
+            <path
+              d="M19 43H45M32 24V36"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2"
+            ></path>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="index.html"
+          ><img alt="" data-i="logo" height="38" src="logo.svg" width="38" /><span
+            data-t="site-b946eaf3"
+            >Chess Coach</span
+          ></a
+        >
+        <nav aria-label="Main" style="display: contents">
+          <ul>
+            <li><a aria-current="page" data-t="site-a8cbabe5" href="coach.html">Coach</a></li>
+            <li><a data-t="site-bf9b4eec" href="puzzles.html">Puzzles</a></li>
+            <li><a data-t="site-3acd3e37" href="opponents.html">Opponents</a></li>
+            <li><a data-t="site-c5f29bb3" href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+        <a class="btn" data-t="site-801ab246" href="download.html">Download</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap co">
+        <div aria-label="Chess position with the coach's arrows" id="bd" role="img"></div>
+        <div>
+          <h1 data-t="coach-423f7810">See the move you missed</h1>
+          <p class="lead" data-t="coach-a22da664">
+            The coach shows you the best move and the one a player at your level usually picks.
+          </p>
+          <div>
+            <p data-t="coach-9d1085a1" id="rl" style="font-weight: 700; margin-bottom: 8px">
+              Choose your rating
+            </p>
+            <div aria-labelledby="rl" class="chips" id="chips" role="radiogroup"></div>
+          </div>
+          <ul class="mv">
+            <li id="hum">
+              <svg aria-hidden="true" viewbox="0 0 42 20">
+                <path
+                  d="M1.5 6.5H26V1.5L40 10L26 18.5V13.5H1.5Z"
+                  fill="#ffb547"
+                  stroke="#1d232d"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                ></path></svg
+              ><span id="who"></span><b id="pct"></b>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewbox="0 0 42 20">
+                <path
+                  d="M1.5 6.5H26V1.5L40 10L26 18.5V13.5H1.5Z"
+                  fill="#5bd08a"
+                  stroke="#1d232d"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                ></path></svg
+              ><span data-t="coach-c484464b">The coach recommends</span
+              ><b data-t="coach-87cbcd01">Na5</b>
+            </li>
+          </ul>
+          <p id="why" role="status"></p>
+          <p class="note" data-t="coach-b695430e">
+            You're Black. Percentages come from rated Lichess games in the app's opening book.
+          </p>
+        </div>
+      </section>
+      <section class="pale">
+        <div class="wrap sec kk">
+          <div>
+            <h2 data-t="coach-b5142fe8">What the arrows mean</h2>
+            <p data-t="coach-f31ccd8e" style="margin-top: 14px">
+              Two chess engines, Stockfish and Lozza, check every position. You can turn any arrow
+              off.
+            </p>
+          </div>
+          <ul>
+            <li>
+              <svg aria-hidden="true" viewbox="0 0 42 20">
+                <path
+                  d="M1.5 6.5H26V1.5L40 10L26 18.5V13.5H1.5Z"
+                  fill="#5bd08a"
+                  stroke="#1d232d"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                ></path></svg
+              ><span
+                ><b data-t="coach-7ccb875e">Green:</b>
+                <span data-t="coach-64f76355">both engines agree. This is the move.</span></span
+              >
+            </li>
+            <li>
+              <span style="display: grid"
+                ><svg aria-hidden="true" viewbox="0 0 42 20">
+                  <path
+                    d="M1.5 6.5H26V1.5L40 10L26 18.5V13.5H1.5Z"
+                    fill="#5ab4ff"
+                    stroke="#1d232d"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  ></path></svg
+                ><svg aria-hidden="true" viewbox="0 0 42 20">
+                  <path
+                    d="M1.5 6.5H26V1.5L40 10L26 18.5V13.5H1.5Z"
+                    fill="#b69cff"
+                    stroke="#1d232d"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  ></path></svg></span
+              ><span
+                ><b data-t="coach-82c3f5db">Blue and violet:</b>
+                <span data-t="coach-cbd96639"
+                  >they disagree. Blue is Stockfish, violet is Lozza.</span
+                ></span
+              >
+            </li>
+            <li>
+              <svg aria-hidden="true" viewbox="0 0 42 20">
+                <path
+                  d="M1.5 6.5H26V1.5L40 10L26 18.5V13.5H1.5Z"
+                  fill="#ffb547"
+                  stroke="#1d232d"
+                  stroke-linejoin="round"
+                  stroke-width="1.8"
+                ></path></svg
+              ><span
+                ><b data-t="coach-4d2a7329">Orange:</b>
+                <span data-t="coach-4944fbd0"
+                  >what a player at your level would most likely play.</span
+                ></span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="wrap sec duo one">
+        <div>
+          <h2 data-t="coach-193bfc82">More help from the coach</h2>
+          <ul class="fl">
+            <li>
+              <b data-t="coach-5ffcdc93">Who's winning, at a glance</b
+              ><span data-t="coach-1e6cbd70">A bar above the board moves with every move</span>
+            </li>
+            <li>
+              <b data-t="coach-ed041e0d">Three opinions side by side</b
+              ><span data-t="coach-8fd2b897">Stockfish, Lozza and a player at your level</span>
+            </li>
+            <li>
+              <b data-t="coach-dc2d3072">The full idea</b
+              ><span data-t="coach-09ae8bcc"
+                >Tap the coach card to see how the next moves could go</span
+              >
+            </li>
+            <li>
+              <b data-t="coach-e4064074">Take it back</b
+              ><span data-t="coach-08995916">Undo a move and try the better one</span>
+            </li>
+            <li>
+              <b data-t="coach-3bd2a496">Quiet when you want it</b
+              ><span data-t="coach-3f110afa">Switch the coach off with one tap</span>
+            </li>
+            <li>
+              <b data-t="coach-81e0ffbc">Works offline</b
+              ><span data-t="coach-befd8338">Both engines run on your phone</span>
+            </li>
+          </ul>
+        </div>
+        <figure class="ph">
+          <div>
+            <img
+              alt="The coach card listing Stockfish, Lozza and a human rated 1100"
+              data-i="coach"
+              decoding="async"
+              height="1387"
+              loading="lazy"
+              src="img/coach.webp"
+              width="640"
+            />
+          </div>
+        </figure>
+      </section>
+      <section class="pale">
+        <div class="wrap sec duo rev">
+          <div class="pair">
+            <figure class="ph">
+              <div>
+                <img
+                  alt="List of past games with results"
+                  data-i="games"
+                  decoding="async"
+                  height="1387"
+                  loading="lazy"
+                  src="img/games.webp"
+                  width="640"
+                />
+              </div>
+            </figure>
+            <figure class="ph">
+              <div>
+                <img
+                  alt="Reviewing a game at move 24"
+                  data-i="review"
+                  decoding="async"
+                  height="1387"
+                  loading="lazy"
+                  src="img/review.webp"
+                  width="640"
+                />
+              </div>
+            </figure>
+          </div>
+          <div>
+            <h2 data-t="coach-a0f3f7b0">Go back over any game</h2>
+            <p data-t="coach-b3abe689">
+              Every game is saved. Open one, step through it move by move and let the coach comment
+              on each position.
+            </p>
+            <ul>
+              <li
+                data-t="coach-c81cfa2d"
+                style="padding: 14px 0; border-top: 1px solid var(--line)"
+              >
+                Filter by finished or still in progress
+              </li>
+              <li
+                data-t="coach-e3776b5e"
+                style="padding: 14px 0; border-top: 1px solid var(--line)"
+              >
+                Share one game, or export them all, as PGN
+              </li>
+              <li
+                data-t="coach-0360f679"
+                style="padding: 14px 0; border-top: 1px solid var(--line)"
+              >
+                Import games you played on another site
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section class="end">
+      <div class="wrap">
+        <h2 data-t="site-1a3277a4">Ready for your first game?</h2>
+        <div class="acts" style="align-items: center">
+          <div class="stores">
+            <a data-link="ios" data-none="download.html" href="download.html"
+              ><img
+                alt="Download on the App Store"
+                height="52"
+                src="img/app-store.svg"
+                width="156" /></a
+            ><a data-link="android" data-none="download.html" href="download.html"
+              ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
+            /></a>
+          </div>
+          <a class="btn alt" data-t="site-86f65fe5" href="puzzles.html">Next: puzzles</a>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div aria-hidden="true" class="edge"></div>
+      <div class="wrap ft">
+        <div class="fb">
+          <a class="logo" href="index.html"
+            ><img alt="" data-i="logo" height="44" src="logo.svg" width="44" /><span
+              data-t="site-b946eaf3"
+              >Chess Coach</span
+            ></a
+          >
+          <p data-t="site-aae968a1">Play a game, see what you missed and find it next time.</p>
+        </div>
+        <div>
+          <h2 data-t="site-bbaff128">Contact</h2>
+          <p data-t="site-a8238959">Questions or ideas? Write to us.</p>
+          <p><a data-email="" href="mailto:info@clickbit.com.au">info@clickbit.com.au</a></p>
+        </div>
+        <nav aria-label="Legal">
+          <h2 data-t="site-a10a9bcd">Legal</h2>
+          <ul>
+            <li><a data-t="site-56c34c64" href="privacy-policy.html">Privacy policy</a></li>
+            <li><a data-t="site-b5b7b6c5" href="terms.html">Terms of use</a></li>
+            <li><a data-t="site-597b56e5" href="cookies.html">Cookies</a></li>
+            <li><a data-t="site-21e4164b" href="licences.html">Licences</a></li>
+            <li><a data-t="site-e0e4fc62" href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap copy">
+        <p data-t="site-6ffd2b3c">© 2026 ClickBIT. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="board.js"></script>
+    <script>
+      {
+        const D = {
+            1100: { top: 'Nxd5', pct: 60, na5: 25, take: 60 },
+            1300: { top: 'Nxd5', pct: 47, na5: 35, take: 47 },
+            1500: { top: 'Na5', pct: 45, na5: 45, take: 36 },
+            1700: { top: 'Na5', pct: 57, na5: 57, take: 21 },
+            1900: { top: 'Na5', pct: 65, na5: 65, take: 10 },
+          },
+          $ = (id) => document.getElementById(id);
+        const b = Board($('bd'), {
+          at: readFen('r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R'),
+          flip: true,
+          targets: () => [],
+        });
+        $('bd').inert = true;
+        $('chips').innerHTML = Object.keys(D)
+          .map(
+            (r, i) =>
+              `<label><input type="radio" name="r" id="r${r}" value="${r}" ${i ? '' : 'checked'}><span>${r}</span></label>`
+          )
+          .join('');
+        function show(r) {
+          const d = D[r],
+            same = d.top === 'Na5';
+          $('who').textContent = `Players rated ${r} mostly play`;
+          $('pct').textContent = `${d.top}, ${d.pct}%`;
+          $('why').textContent = same
+            ? `At ${r}, most players find the right move. Still, ${d.take}% take the pawn and walk into trouble.`
+            : 'Taking the pawn feels natural, but White can give up a knight and chase your king into the open. Move your other knight and attack the bishop instead.';
+          b.arrows([
+            { from: 'c6', to: 'a5', color: '#5bd08a' },
+            ...(same ? [] : [{ from: 'f6', to: 'd5', color: '#ffb547' }]),
+          ]);
+        }
+        $('chips').onchange = (e) => show(e.target.value);
+        show(document.querySelector('#chips :checked').value);
+      }
+    </script>
+    <script src="cms-core.js"></script>
+    <script src="cms.js"></script>
+  </body>
+</html>

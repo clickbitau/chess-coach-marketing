@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chess Coach admin</title>
+    <meta
+      name="claude:search"
+      content="The admin panel of the Chess Coach website, a small content editor. Someone who runs the site picks a page, edits its texts in a list of fields beside a live preview, replaces and crops images, writes legal pages and sets store links."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div id="gate">
+      <div class="box">
+        <img src="logo.svg" alt="" width="56" height="56" />
+        <h1>Website admin</h1>
+        <p id="gateMsg" role="status">Opening…</p>
+        <form id="login" hidden>
+          <label for="pw">Password</label
+          ><input id="pw" type="password" autocomplete="current-password" required /><button
+            class="btn"
+          >
+            Sign in
+          </button>
+        </form>
+        <a href="index.html">Back to the website</a>
+      </div>
+    </div>
+    <div id="app" hidden>
+      <header class="bar">
+        <strong>Website admin</strong><span id="state" role="status">All changes saved</span
+        ><a class="lnk site" href="index.html">View website</a
+        ><button class="lnk" id="out" type="button" hidden>Sign out</button
+        ><button class="btn alt" id="discard" type="button" hidden>Discard</button
+        ><button class="btn" id="save" type="button" disabled>Save<i>&nbsp;changes</i></button>
+      </header>
+      <nav id="nav" aria-label="What to edit"></nav>
+      <div class="tabs" role="group" aria-label="View">
+        <button type="button" id="tEdit" aria-pressed="true">Edit</button
+        ><button type="button" id="tView" aria-pressed="false">Preview</button>
+      </div>
+      <main id="form" tabindex="-1"></main>
+      <section id="view" aria-label="Preview">
+        <div class="sizes" id="sizes" role="group" aria-label="Preview size"></div>
+        <div id="stage"><iframe name="cms-preview" id="frame" title="Page preview"></iframe></div>
+      </section>
+    </div>
+    <dialog id="dlg" aria-labelledby="dlgT">
+      <form method="dialog">
+        <h2 id="dlgT">Edit image</h2>
+        <p class="note" id="dlgN">Drag to move the picture inside the frame.</p>
+        <canvas
+          id="cv"
+          tabindex="0"
+          aria-label="Image position. Use the arrow keys to move the picture."
+        ></canvas>
+        <label for="zoom">Zoom</label
+        ><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" />
+        <label for="bri">Brightness</label
+        ><input type="range" id="bri" min="50" max="150" value="100" />
+        <div class="acts">
+          <button class="btn alt" type="button" id="rot">Rotate</button
+          ><button class="btn alt" type="button" id="fit" aria-pressed="false">
+            Show whole picture
+          </button>
+        </div>
+        <p id="dlgE" role="alert"></p>
+        <div class="acts end2">
+          <button class="btn alt" value="cancel">Cancel</button
+          ><button class="btn" type="button" id="use">Use this image</button>
+        </div>
+      </form>
+    </dialog>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+    <script src="cms-core.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

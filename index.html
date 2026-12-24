@@ -1,0 +1,565 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chess Coach by ClickBIT</title>
+    <meta
+      content="Home page of Chess Coach, a phone and web app that helps people improve at chess. It explains the app in three steps, shows real phone screens and store badges, lists the comfort features and links to pages on the coach, puzzles, opponents and privacy. Clean white marketing page with a blue chess board."
+      name="claude:search"
+    />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="Play a human-like bot or Stockfish, see the move you missed and turn it into a puzzle. No account, no ads."
+      name="description"
+    />
+    <link href="logo.svg" rel="icon" type="image/svg+xml" />
+    <link as="font" crossorigin="" href="fonts/anybody.woff2" rel="preload" type="font/woff2" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr minmax(0, min(48%, 540px));
+        gap: clamp(32px, 6vw, 88px);
+        align-items: center;
+        padding-block: clamp(36px, 5vw, 68px);
+      }
+      .hero > div:first-child {
+        display: grid;
+        gap: 24px;
+      }
+      .three {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(24px, 3.4vw, 48px);
+        margin-top: 40px;
+      }
+      .three h3 {
+        margin: 20px 0 8px;
+      }
+      .get {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 clamp(28px, 5vw, 72px);
+        margin-top: 28px;
+      }
+      .get a {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 20px;
+        align-items: center;
+        padding: 24px 0;
+        border-top: 1px solid var(--line);
+        text-decoration: none;
+      }
+      .get .pc {
+        width: 64px;
+        height: 64px;
+      }
+      .get u {
+        font:
+          800 23px/1.15 Anybody,
+          sans-serif;
+        font-stretch: 90%;
+        text-decoration-thickness: 2px;
+        text-decoration-color: var(--d);
+      }
+      .get a:hover u {
+        text-decoration-color: var(--ink);
+      }
+      .tour {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px;
+        margin: 32px 0 20px;
+      }
+      @media (max-width: 1000px) {
+        .tour {
+          grid-template-columns: none;
+          grid-auto-flow: column;
+          grid-auto-columns: 220px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          margin-inline: calc(-1 * var(--g));
+          padding: 4px var(--g) 14px;
+          scroll-padding: var(--g);
+        }
+        .tour .ph {
+          scroll-snap-align: start;
+        }
+      }
+      @media (max-width: 700px) {
+        .hero,
+        .get {
+          grid-template-columns: 1fr;
+        }
+        .hero .pair {
+          max-width: 480px;
+        }
+      }
+      @media (max-width: 600px) {
+        .three {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+        .three .bd {
+          max-width: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="index">
+    <svg aria-hidden="true" height="0" style="position: absolute" width="0">
+      <defs>
+        <g id="base"><rect height="6" rx="3" width="34" x="15" y="51"></rect></g>
+        <symbol id="p" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M27 30H37C37 40 42 44 44 51H20C22 44 27 40 27 30Z"></path>
+            <circle cx="32" cy="22" r="9.5"></circle>
+            <use href="#base"></use>
+          </g>
+        </symbol>
+        <symbol id="r" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M16 12H24.5V18H28V12H36V18H39.5V12H48V25L42 29V42L46 51H18L22 42V29L16 25Z"
+            ></path>
+            <use href="#base"></use>
+            <path d="M22 29H42" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="n" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M21 51H47V48C47 36 44.5 26 38 18.5L37 11L32 15.5L25 17.5L13.5 30.5L16.5 35.5L25 32L29.5 33.5C24 38.5 21 44 21 51Z"
+            ></path>
+            <use href="#base"></use>
+            <circle cx="28.3" cy="22.5" fill="var(--pe)" r="1.9" stroke="none"></circle>
+          </g>
+        </symbol>
+        <symbol id="b" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M32 14C41 20 45 26 45 32C45 37 42 40 38 42L42 51H22L26 42C22 40 19 37 19 32C19 26 23 20 32 14Z"
+            ></path>
+            <circle cx="32" cy="10.5" r="3.6"></circle>
+            <use href="#base"></use>
+            <path
+              d="M34 21L29 31"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2.6"
+            ></path>
+            <path d="M26 42H38" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="q" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M10 21L20 33L20.5 14L28.5 30L32 12L35.5 30L43.5 14L44 33L54 21L46 51H18Z"
+            ></path>
+            <circle cx="10" cy="19" r="2.8"></circle>
+            <circle cx="20.5" cy="12.5" r="2.8"></circle>
+            <circle cx="32" cy="10" r="2.8"></circle>
+            <circle cx="43.5" cy="12.5" r="2.8"></circle>
+            <circle cx="54" cy="19" r="2.8"></circle>
+            <use href="#base"></use>
+            <path d="M19.5 43H44.5" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="k" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M30 5H34V9H38V13H34V19H30V13H26V9H30Z"></path>
+            <path
+              d="M32 18C36 18 38 20 38 24C46 19 54 24 53 31C52 38 46 42 45 51H19C18 42 12 38 11 31C10 24 18 19 26 24C26 20 28 18 32 18Z"
+            ></path>
+            <use href="#base"></use>
+            <path
+              d="M19 43H45M32 24V36"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2"
+            ></path>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="index.html"
+          ><img alt="" data-i="logo" height="38" src="logo.svg" width="38" /><span
+            data-t="site-b946eaf3"
+            >Chess Coach</span
+          ></a
+        >
+        <nav aria-label="Main" style="display: contents">
+          <ul>
+            <li><a data-t="site-a8cbabe5" href="coach.html">Coach</a></li>
+            <li><a data-t="site-bf9b4eec" href="puzzles.html">Puzzles</a></li>
+            <li><a data-t="site-3acd3e37" href="opponents.html">Opponents</a></li>
+            <li><a data-t="site-c5f29bb3" href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+        <a class="btn" data-t="site-801ab246" href="download.html">Download</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <div>
+          <h1 data-t="index-1ab75618">Get better at chess by fixing your own mistakes</h1>
+          <p class="lead" data-t="index-8411bb58">
+            Chess Coach shows you the move you missed, then turns it into a puzzle so you find it
+            next time.
+          </p>
+          <div class="acts">
+            <a
+              class="btn"
+              data-link="web"
+              data-t="index-cec4518a"
+              href="https://chesscoach.clickbit.com.au"
+              >Play in your browser</a
+            ><a class="btn alt" data-t="index-192187a8" href="#how">See how it works</a>
+          </div>
+          <div class="stores">
+            <a data-link="ios" data-none="download.html" href="download.html"
+              ><img
+                alt="Download on the App Store"
+                height="52"
+                src="img/app-store.svg"
+                width="156" /></a
+            ><a data-link="android" data-none="download.html" href="download.html"
+              ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
+            /></a>
+          </div>
+          <p class="note" data-t="index-fd0b87c3">
+            No account. No ads. Your games stay on your device.
+          </p>
+        </div>
+        <div class="pair">
+          <figure class="ph">
+            <div>
+              <img
+                alt="The coach comparing three opinions on a move"
+                data-i="coach"
+                decoding="async"
+                height="1387"
+                src="img/coach.webp"
+                width="640"
+              />
+            </div>
+          </figure>
+          <figure class="ph">
+            <div>
+              <img
+                alt="A puzzle made from an earlier game, with a three-day streak"
+                data-i="train"
+                decoding="async"
+                height="1387"
+                src="img/train.webp"
+                width="640"
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+      <section class="pale" id="how">
+        <div class="wrap sec">
+          <h2 data-t="index-9ffdb952">How it works</h2>
+          <ol class="three" style="list-style: none; padding: 0; margin-bottom: 0">
+            <li>
+              <div aria-label="Black's knight takes a pawn" id="b1" role="img"></div>
+              <h3 data-t="index-09252ef6">1. Play a game</h3>
+              <p data-t="index-0e405436">
+                Against a bot, a friend or yourself. Here you play Black and grab a pawn.
+              </p>
+            </li>
+            <li>
+              <div
+                aria-label="A green arrow shows the knight giving checkmate instead"
+                id="b2"
+                role="img"
+              ></div>
+              <h3 data-t="index-aa6e78ee">2. See what you missed</h3>
+              <p data-t="index-413f8a45">
+                The coach draws the better move on the board. That knight could have given
+                checkmate.
+              </p>
+            </li>
+            <li>
+              <div aria-label="The same position, set up as a puzzle" id="b3" role="img"></div>
+              <h3 data-t="index-30db7967">3. Practice it</h3>
+              <p data-t="index-1433e8de">
+                The same position comes back as a puzzle, until you spot the move yourself.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="wrap sec">
+        <h2 data-t="index-845f387d">Look inside</h2>
+        <div aria-label="App screens" class="tour" role="group" tabindex="0">
+          <figure class="ph">
+            <div>
+              <img
+                alt="Choosing an opponent"
+                data-i="home"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/home.webp"
+                width="640"
+              />
+            </div>
+            <figcaption>
+              <b data-t="index-b753d9bb">Pick your opponent</b
+              ><span data-t="index-d6ed9484">Four ways to play, at your level.</span>
+            </figcaption>
+          </figure>
+          <figure class="ph">
+            <div>
+              <img
+                alt="A live game with a friend, with a notice that the friend turned the coach on"
+                data-i="friend"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/friend.webp"
+                width="640"
+              />
+            </div>
+            <figcaption>
+              <b data-t="index-3a551f7e">Play a friend</b
+              ><span data-t="index-f465630b">You're told if they use the coach.</span>
+            </figcaption>
+          </figure>
+          <figure class="ph">
+            <div>
+              <img
+                alt="List of past games with results"
+                data-i="games"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/games.webp"
+                width="640"
+              />
+            </div>
+            <figcaption>
+              <b data-t="index-b27688e0">Keep every game</b
+              ><span data-t="index-be5832bf">Wins, losses and games in progress.</span>
+            </figcaption>
+          </figure>
+          <figure class="ph">
+            <div>
+              <img
+                alt="Reviewing a game at move 24"
+                data-i="review"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/review.webp"
+                width="640"
+              />
+            </div>
+            <figcaption>
+              <b data-t="index-09a8a036">Review any move</b
+              ><span data-t="index-cc81a5b2">Step through and see what was better.</span>
+            </figcaption>
+          </figure>
+          <figure class="ph">
+            <div>
+              <img
+                alt="Settings for haptics, sounds and board themes"
+                data-i="settings"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/settings.webp"
+                width="640"
+              />
+            </div>
+            <figcaption>
+              <b data-t="index-dd5790de">Make it yours</b
+              ><span data-t="index-2c36cb68">Board themes, sounds and haptics.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="note" data-t="index-26b15426">Screens from the app, showing sample games.</p>
+      </section>
+      <section class="pale">
+        <div class="wrap sec">
+          <h2 data-t="index-48355040">What's in the app</h2>
+          <div class="get">
+            <a href="coach.html"
+              ><svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#q"></use></svg
+              ><span
+                ><u data-t="index-a8cbabe5">Coach</u><br /><span data-t="index-979f5973"
+                  >The best move, and the one you'd probably play.</span
+                ></span
+              ></a
+            >
+            <a href="puzzles.html"
+              ><svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#n"></use></svg
+              ><span
+                ><u data-t="index-bf9b4eec">Puzzles</u><br /><span data-t="index-0e82d4fd"
+                  >Made from your games, not someone else's.</span
+                ></span
+              ></a
+            >
+            <a href="opponents.html"
+              ><svg aria-hidden="true" class="pc w" viewbox="0 0 64 64"><use href="#r"></use></svg
+              ><span
+                ><u data-t="index-3acd3e37">Opponents</u><br /><span data-t="index-f28eaa04"
+                  >Human-like bots, Stockfish or a friend.</span
+                ></span
+              ></a
+            >
+            <a href="privacy.html"
+              ><svg aria-hidden="true" class="pc b" viewbox="0 0 64 64"><use href="#k"></use></svg
+              ><span
+                ><u data-t="index-c5f29bb3">Privacy</u><br /><span data-t="index-65437329"
+                  >What stays on your device, and what doesn't.</span
+                ></span
+              ></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap sec duo">
+        <div>
+          <h2 data-t="index-2c372abf">Comfortable to play every day</h2>
+          <ul class="fl">
+            <li>
+              <b data-t="index-78839c92">Three board themes</b
+              ><span data-t="index-02df0e8d">Walnut, slate and club green</span>
+            </li>
+            <li>
+              <b data-t="index-7cd425e4">Light and dark</b
+              ><span data-t="index-00c9bdfa">Or follow your phone's setting</span>
+            </li>
+            <li>
+              <b data-t="index-f37cda52">Haptics</b
+              ><span data-t="index-26e0f676">Feel each move, subtle or strong</span>
+            </li>
+            <li>
+              <b data-t="index-d7bf4cee">Sounds</b
+              ><span data-t="index-056e607b">On or off, as you like</span>
+            </li>
+            <li>
+              <b data-t="index-533e34c8">Confirm moves</b
+              ><span data-t="index-4c20cdb0">No more slips of the finger</span>
+            </li>
+            <li>
+              <b data-t="index-898dbd6f">Auto-queen</b
+              ><span data-t="index-c5e55a9c">Promote without an extra tap</span>
+            </li>
+            <li>
+              <b data-t="index-d9f46a44">Move dots and coordinates</b
+              ><span data-t="index-a7ad6c3e">Help while you're learning</span>
+            </li>
+            <li>
+              <b data-t="index-7cbada6c">Pick up where you left off</b
+              ><span data-t="index-6b3940f3">Your last game waits on the first screen</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pair">
+          <figure class="ph">
+            <div>
+              <img
+                alt="The app in dark mode"
+                data-i="home"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/home.webp"
+                width="640"
+              />
+            </div>
+          </figure>
+          <figure class="ph">
+            <div class="lt">
+              <img
+                alt="The app in light mode"
+                data-i="home-light"
+                decoding="async"
+                height="1387"
+                loading="lazy"
+                src="img/home-light.webp"
+                width="640"
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <section class="end">
+      <div class="wrap">
+        <h2 data-t="site-1a3277a4">Ready for your first game?</h2>
+        <div class="acts" style="align-items: center">
+          <div class="stores">
+            <a data-link="ios" data-none="download.html" href="download.html"
+              ><img
+                alt="Download on the App Store"
+                height="52"
+                src="img/app-store.svg"
+                width="156" /></a
+            ><a data-link="android" data-none="download.html" href="download.html"
+              ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
+            /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div aria-hidden="true" class="edge"></div>
+      <div class="wrap ft">
+        <div class="fb">
+          <a class="logo" href="index.html"
+            ><img alt="" data-i="logo" height="44" src="logo.svg" width="44" /><span
+              data-t="site-b946eaf3"
+              >Chess Coach</span
+            ></a
+          >
+          <p data-t="site-aae968a1">Play a game, see what you missed and find it next time.</p>
+        </div>
+        <div>
+          <h2 data-t="site-bbaff128">Contact</h2>
+          <p data-t="site-a8238959">Questions or ideas? Write to us.</p>
+          <p><a data-email="" href="mailto:info@clickbit.com.au">info@clickbit.com.au</a></p>
+        </div>
+        <nav aria-label="Legal">
+          <h2 data-t="site-a10a9bcd">Legal</h2>
+          <ul>
+            <li><a data-t="site-56c34c64" href="privacy-policy.html">Privacy policy</a></li>
+            <li><a data-t="site-b5b7b6c5" href="terms.html">Terms of use</a></li>
+            <li><a data-t="site-597b56e5" href="cookies.html">Cookies</a></li>
+            <li><a data-t="site-21e4164b" href="licences.html">Licences</a></li>
+            <li><a data-t="site-e0e4fc62" href="accessibility.html">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap copy">
+        <p data-t="site-6ffd2b3c">© 2026 ClickBIT. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="board.js"></script>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const pic = (id, fen, o = {}) => {
+          const b = Board($(id), { at: readFen(fen), flip: true, targets: () => [] });
+          $(id).inert = true;
+          if (o.last) b.set(readFen(fen), { from: o.last[0], to: o.last[1], still: true });
+          if (o.arrows) b.arrows(o.arrows);
+        };
+        const G = 'r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2';
+        pic('b1', 'r1b1kbnr/pppp1Npp/8/8/4q3/8/PPnPBP1P/RNBQKR2', { last: ['d4', 'c2'] });
+        pic('b2', G, { arrows: [{ from: 'd4', to: 'f3', color: '#5bd08a' }] });
+        pic('b3', G);
+      }
+    </script>
+    <script src="cms-core.js"></script>
+    <script src="cms.js"></script>
+  </body>
+</html>
