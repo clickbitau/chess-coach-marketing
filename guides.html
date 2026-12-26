@@ -1,0 +1,673 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chess guides | Chess Coach</title>
+    <meta
+      content="Basic chess training guides on the Chess Coach website. Includes four interactive board drills (opening, fork, pin and checkmate), a visual guide to how each piece moves and its value, opening principles, core tactical patterns, and special rules."
+      name="claude:search"
+    />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="Basic chess training: how the pieces move, opening rules, core tactics and interactive drills you can play right on the board."
+      name="description"
+    />
+    <link rel="canonical" href="https://chess.clickbit.com.au/guides" />
+    <meta property="og:title" content="Chess guides | Chess Coach" />
+    <meta
+      property="og:description"
+      content="Basic chess training: how the pieces move, opening rules, core tactics and interactive drills you can play right on the board."
+    />
+    <meta property="og:url" content="https://chess.clickbit.com.au/guides" />
+    <meta property="og:site_name" content="Chess Coach" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link as="font" crossorigin="" href="fonts/anybody.woff2" rel="preload" type="font/woff2" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+      .gd {
+        display: grid;
+        grid-template-columns: 1.08fr 1fr;
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        padding-block: clamp(32px, 4vw, 56px);
+      }
+      .gd > div:last-child {
+        display: grid;
+        gap: 20px;
+      }
+      #msg {
+        min-height: 4.5em;
+        font-size: 19px;
+      }
+      .no {
+        animation: no 0.3s;
+      }
+      @keyframes no {
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+      .pieces {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 32px;
+      }
+      .pieces li {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 22px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+      }
+      .pieces .hd {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .pieces .pc {
+        width: 52px;
+        height: 52px;
+        flex: none;
+      }
+      .pieces .val {
+        display: block;
+        font-size: 15px;
+        color: var(--soft);
+        font-weight: 700;
+      }
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(24px, 3.4vw, 48px);
+        margin-top: 32px;
+      }
+      .rules li {
+        border-top: 2px solid var(--ink);
+        padding-top: 18px;
+        display: grid;
+        gap: 10px;
+        align-content: start;
+      }
+      .rules .num {
+        font:
+          800 32px/1 Anybody,
+          sans-serif;
+        color: var(--d);
+      }
+      .faq {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 24px clamp(28px, 5vw, 72px);
+      }
+      details {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        padding: 17px 0;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      details p {
+        padding-bottom: 20px;
+      }
+      @media (max-width: 900px) {
+        .pieces {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .gd,
+        .rules,
+        .faq {
+          grid-template-columns: 1fr;
+        }
+        .gd > div:last-child {
+          order: -1;
+        }
+        #msg {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 540px) {
+        .pieces {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="guides">
+    <svg aria-hidden="true" height="0" style="position: absolute" width="0">
+      <defs>
+        <g id="base"><rect height="6" rx="3" width="34" x="15" y="51"></rect></g>
+        <symbol id="p" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M27 30H37C37 40 42 44 44 51H20C22 44 27 40 27 30Z"></path>
+            <circle cx="32" cy="22" r="9.5"></circle>
+            <use href="#base"></use>
+          </g>
+        </symbol>
+        <symbol id="r" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M16 12H24.5V18H28V12H36V18H39.5V12H48V25L42 29V42L46 51H18L22 42V29L16 25Z"
+            ></path>
+            <use href="#base"></use>
+            <path d="M22 29H42" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="n" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M21 51H47V48C47 36 44.5 26 38 18.5L37 11L32 15.5L25 17.5L13.5 30.5L16.5 35.5L25 32L29.5 33.5C24 38.5 21 44 21 51Z"
+            ></path>
+            <use href="#base"></use>
+            <circle cx="28.3" cy="22.5" fill="var(--pe)" r="1.9" stroke="none"></circle>
+          </g>
+        </symbol>
+        <symbol id="b" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M32 14C41 20 45 26 45 32C45 37 42 40 38 42L42 51H22L26 42C22 40 19 37 19 32C19 26 23 20 32 14Z"
+            ></path>
+            <circle cx="32" cy="10.5" r="3.6"></circle>
+            <use href="#base"></use>
+            <path
+              d="M34 21L29 31"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2.6"
+            ></path>
+            <path d="M26 42H38" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="q" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path
+              d="M10 21L20 33L20.5 14L28.5 30L32 12L35.5 30L43.5 14L44 33L54 21L46 51H18Z"
+            ></path>
+            <circle cx="10" cy="19" r="2.8"></circle>
+            <circle cx="20.5" cy="12.5" r="2.8"></circle>
+            <circle cx="32" cy="10" r="2.8"></circle>
+            <circle cx="43.5" cy="12.5" r="2.8"></circle>
+            <circle cx="54" cy="19" r="2.8"></circle>
+            <use href="#base"></use>
+            <path d="M19.5 43H44.5" stroke="var(--pe)" stroke-width="2"></path>
+          </g>
+        </symbol>
+        <symbol id="k" viewbox="0 0 64 64">
+          <g fill="var(--pf)" stroke="var(--ps)" stroke-linejoin="round" stroke-width="2.4">
+            <path d="M30 5H34V9H38V13H34V19H30V13H26V9H30Z"></path>
+            <path
+              d="M32 18C36 18 38 20 38 24C46 19 54 24 53 31C52 38 46 42 45 51H19C18 42 12 38 11 31C10 24 18 19 26 24C26 20 28 18 32 18Z"
+            ></path>
+            <use href="#base"></use>
+            <path
+              d="M19 43H45M32 24V36"
+              stroke="var(--pe)"
+              stroke-linecap="round"
+              stroke-width="2"
+            ></path>
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="/"
+          ><img alt="" data-i="logo" height="38" src="logo.svg" width="38" /><span
+            data-t="site-b946eaf3"
+            >Chess Coach</span
+          ></a
+        >
+        <nav aria-label="Main" style="display: contents">
+          <ul>
+            <li><a data-t="site-a8cbabe5" href="/coach">Coach</a></li>
+            <li><a data-t="site-bf9b4eec" href="/puzzles">Puzzles</a></li>
+            <li><a data-t="site-3acd3e37" href="/opponents">Opponents</a></li>
+            <li><a aria-current="page" data-t="site-guides" href="/guides">Chess guides</a></li>
+            <li><a data-t="site-c5f29bb3" href="/privacy">Privacy</a></li>
+          </ul>
+        </nav>
+        <a class="btn" data-t="site-801ab246" href="/download">Download</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap gd">
+        <div aria-label="Interactive chess training board" id="bd"></div>
+        <div>
+          <h1 data-t="guides-title">Basic chess training</h1>
+          <p class="lead" data-t="guides-lead">
+            Learn how the pieces move, the rules of the opening, and the tactics that decide most
+            games — right on the board.
+          </p>
+          <div>
+            <p data-t="guides-pick" id="dl" style="font-weight: 700; margin-bottom: 8px">
+              Try a basic drill
+            </p>
+            <div aria-labelledby="dl" class="chips" id="chips" role="radiogroup"></div>
+          </div>
+          <p id="msg" role="status"></p>
+          <div class="acts">
+            <button class="btn alt" id="hint" type="button">Show a hint</button
+            ><button class="btn alt" id="next" type="button">Next drill</button>
+          </div>
+        </div>
+      </section>
+      <section class="pale">
+        <div class="wrap sec">
+          <h2 data-t="guides-pieces-h">How the pieces move</h2>
+          <p class="lead" data-t="guides-pieces-p" style="margin-top: 12px">
+            Every piece moves in its own pattern. Point values help you judge trades, though
+            position always matters too.
+          </p>
+          <ul class="pieces">
+            <li>
+              <div class="hd">
+                <svg aria-hidden="true" class="pc w" viewbox="0 0 64 64">
+                  <use href="#p"></use>
+                </svg>
+                <div>
+                  <h3 data-t="guides-p-name">Pawn</h3>
+                  <span class="val" data-t="guides-p-val">1 point</span>
+                </div>
+              </div>
+              <p data-t="guides-p-desc">
+                Steps forward one square (or two on its first move) and captures one square
+                diagonally. Reach the far rank to promote it into a queen.
+              </p>
+            </li>
+            <li>
+              <div class="hd">
+                <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64">
+                  <use href="#n"></use>
+                </svg>
+                <div>
+                  <h3 data-t="guides-n-name">Knight</h3>
+                  <span class="val" data-t="guides-n-val">3 points</span>
+                </div>
+              </div>
+              <p data-t="guides-n-desc">
+                Moves in an L-shape: two squares in one direction and one to the side. The only
+                piece that can jump over others — keep it near the centre.
+              </p>
+            </li>
+            <li>
+              <div class="hd">
+                <svg aria-hidden="true" class="pc w" viewbox="0 0 64 64">
+                  <use href="#b"></use>
+                </svg>
+                <div>
+                  <h3 data-t="guides-b-name">Bishop</h3>
+                  <span class="val" data-t="guides-b-val">3 points</span>
+                </div>
+              </div>
+              <p data-t="guides-b-desc">
+                Slides any distance along diagonals. Each bishop stays on its starting square colour
+                all game, so your pair works best together.
+              </p>
+            </li>
+            <li>
+              <div class="hd">
+                <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64">
+                  <use href="#r"></use>
+                </svg>
+                <div>
+                  <h3 data-t="guides-r-name">Rook</h3>
+                  <span class="val" data-t="guides-r-val">5 points</span>
+                </div>
+              </div>
+              <p data-t="guides-r-desc">
+                Slides any distance in straight lines — up, down, left or right. Place rooks on open
+                files where no pawns block their view.
+              </p>
+            </li>
+            <li>
+              <div class="hd">
+                <svg aria-hidden="true" class="pc w" viewbox="0 0 64 64">
+                  <use href="#q"></use>
+                </svg>
+                <div>
+                  <h3 data-t="guides-q-name">Queen</h3>
+                  <span class="val" data-t="guides-q-val">9 points</span>
+                </div>
+              </div>
+              <p data-t="guides-q-desc">
+                Combines the rook and bishop, moving in straight lines or diagonals. Strongest
+                attacker on the board — don't bring it out too early.
+              </p>
+            </li>
+            <li>
+              <div class="hd">
+                <svg aria-hidden="true" class="pc b" viewbox="0 0 64 64">
+                  <use href="#k"></use>
+                </svg>
+                <div>
+                  <h3 data-t="guides-k-name">King</h3>
+                  <span class="val" data-t="guides-k-val">The whole game</span>
+                </div>
+              </div>
+              <p data-t="guides-k-desc">
+                Moves one square in any direction, never into check. Keep it tucked safely behind
+                pawns early, then bring it out in the endgame.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="wrap sec">
+        <h2 data-t="guides-open-h">Three rules for the opening</h2>
+        <p class="lead" data-t="guides-open-p" style="margin-top: 12px">
+          You don't need to memorise long move lists. Follow these three habits for your first ten
+          moves.
+        </p>
+        <ol class="rules" style="list-style: none; padding: 0; margin: 32px 0 0">
+          <li>
+            <span class="num">01</span>
+            <h3 data-t="guides-open-1h">Control the centre</h3>
+            <p data-t="guides-open-1p">
+              Start with a centre pawn (e4 or d4). Controlling the four middle squares gives every
+              piece behind them more room to work.
+            </p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <h3 data-t="guides-open-2h">Develop knights and bishops</h3>
+            <p data-t="guides-open-2p">
+              Move each minor piece out once toward the centre before moving the same piece twice or
+              chasing pawns with your queen.
+            </p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <h3 data-t="guides-open-3h">Castle early</h3>
+            <p data-t="guides-open-3p">
+              Tuck your king behind three pawns and bring a rook toward the centre in a single move.
+              A safe king makes attacking much easier.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="pale">
+        <div class="wrap sec">
+          <h2 data-t="guides-tac-h">Four habits that win games</h2>
+          <p class="lead" data-t="guides-tac-p" style="margin-top: 12px">
+            Most club and casual games are decided by simple tactics rather than deep plans.
+          </p>
+          <ul class="fl" style="margin-top: 28px">
+            <li>
+              <b data-t="guides-tac-1h">Check for undefended pieces</b>
+              <span data-t="guides-tac-1p"
+                >Before you move, ask two questions: is any of my opponent's pieces free to take,
+                and am I leaving one of mine undefended?</span
+              >
+            </li>
+            <li>
+              <b data-t="guides-tac-2h">Spot forks</b>
+              <span data-t="guides-tac-2p"
+                >Attack two enemy pieces with a single move — knights and pawns are especially good
+                at forks because the defender can only save one.</span
+              >
+            </li>
+            <li>
+              <b data-t="guides-tac-3h">Use pins and skewers</b>
+              <span data-t="guides-tac-3p"
+                >Line up a bishop, rook or queen against two enemy pieces on the same rank, file or
+                diagonal so the front piece can't move safely.</span
+              >
+            </li>
+            <li>
+              <b data-t="guides-tac-4h">Checks, captures, threats</b>
+              <span data-t="guides-tac-4p"
+                >Scan forcing moves in that order every turn. Checks give your opponent the fewest
+                replies and often uncover quick checkmates.</span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="wrap sec faq">
+        <div>
+          <h2 data-t="guides-more-h">Special rules &amp; daily practice</h2>
+          <p data-t="guides-more-p" style="margin-top: 14px">
+            The few rules that surprise beginners most, plus an easy routine to keep improving.
+          </p>
+        </div>
+        <div>
+          <details open="">
+            <summary data-t="guides-faq-1q">When can I castle?</summary>
+            <p data-t="guides-faq-1a">
+              You can castle when neither your king nor that rook has moved yet, the squares between
+              them are empty, and your king is not in check and does not pass through or land on an
+              attacked square.
+            </p>
+          </details>
+          <details>
+            <summary data-t="guides-faq-2q">What is checkmate vs stalemate?</summary>
+            <p data-t="guides-faq-2a">
+              Checkmate ends the game as a win: the king is in check and has no legal escape.
+              Stalemate is a draw: the player to move is not in check, yet has no legal move. When
+              you're way ahead, leave their king a square or keep giving check.
+            </p>
+          </details>
+          <details>
+            <summary data-t="guides-faq-3q">What is en passant?</summary>
+            <p data-t="guides-faq-3a">
+              If an enemy pawn steps two squares forward from its starting rank and lands right
+              beside your pawn, you may capture it diagonally as if it had only stepped one square —
+              but only on the very next turn.
+            </p>
+          </details>
+          <details>
+            <summary data-t="guides-faq-4q">How should I train each day?</summary>
+            <p data-t="guides-faq-4a">
+              Play one unhurried game against a bot near your rating, review the turning points with
+              the coach, then solve a few puzzles made from your own mistakes. Ten focused minutes
+              beats hours of rushed blitz.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <section class="end">
+      <div class="wrap">
+        <h2 data-t="site-1a3277a4">Ready for your first game?</h2>
+        <div class="acts" style="align-items: center">
+          <a
+            class="btn"
+            data-link="web"
+            data-t="site-play-online"
+            href="https://chesscoach.clickbit.com.au"
+            >Play in your browser</a
+          >
+          <div class="stores">
+            <a data-link="ios" data-none="/download" href="/download"
+              ><img
+                alt="Download on the App Store"
+                height="52"
+                src="img/app-store.svg"
+                width="156" /></a
+            ><a
+              data-link="android"
+              data-none="/download"
+              href="https://play.google.com/store/apps/details?id=au.clickbit.chesscoach"
+              ><img alt="Get it on Google Play" height="52" src="img/google-play.svg" width="175"
+            /></a>
+          </div>
+          <a class="btn alt" data-t="site-b514d021" href="/privacy">Next: privacy</a>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div aria-hidden="true" class="edge"></div>
+      <div class="wrap ft">
+        <div class="fb">
+          <a class="logo" href="/"
+            ><img alt="" data-i="logo" height="44" src="logo.svg" width="44" /><span
+              data-t="site-b946eaf3"
+              >Chess Coach</span
+            ></a
+          >
+          <p data-t="site-aae968a1">The quiet art of better moves.</p>
+        </div>
+        <div>
+          <h2 data-t="site-bbaff128">Contact</h2>
+          <p data-t="site-a8238959">Questions or ideas? Write to us.</p>
+          <p><a data-email="" href="mailto:info@clickbit.com.au">info@clickbit.com.au</a></p>
+        </div>
+        <nav aria-label="Legal">
+          <h2 data-t="site-a10a9bcd">Legal</h2>
+          <ul>
+            <li><a data-t="site-56c34c64" href="/privacy-policy">Privacy policy</a></li>
+            <li><a data-t="site-b5b7b6c5" href="/terms">Terms of use</a></li>
+            <li><a data-t="site-597b56e5" href="/cookies">Cookies</a></li>
+            <li><a data-t="site-21e4164b" href="/licences">Licences</a></li>
+            <li><a data-t="site-e0e4fc62" href="/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap copy">
+        <p>
+          <a data-t="site-6ffd2b3c" href="https://clickbit.com.au/">© 2026 ClickBIT</a>. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+    <script src="chess.js"></script>
+    <script src="board.js"></script>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const DRILLS = [
+          {
+            label: 'Opening',
+            fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
+            from: 'g1',
+            to: 'f3',
+            prompt:
+              "<b>Opening: develop with a threat.</b><br>You're White. Bring a knight toward the centre and attack the e5 pawn.",
+            hint1:
+              '<b>Look at your kingside knight on g1.</b><br>Which square develops it toward the centre and attacks e5?',
+            ok: '<b>Well played: Nf3.</b><br>It controls the centre, attacks the undefended e5 pawn and clears the path to castle.',
+            miss: 'Try developing a knight toward the centre so it attacks Black\u2019s e5 pawn.',
+          },
+          {
+            label: 'Fork',
+            fen: 'r3k3/ppp2ppp/8/3N4/8/8/PPP2PPP/4K2R w Kq - 0 1',
+            from: 'd5',
+            to: 'c7',
+            prompt:
+              "<b>Fork: attack two pieces at once.</b><br>You're White. Use your knight to give check and win the rook in the corner.",
+            hint1:
+              '<b>Check the squares your d5 knight can reach.</b><br>One jump attacks both the Black king and the a8 rook.',
+            ok: '<b>Nice fork: Nxc7+.</b><br>Black must move the king out of check, leaving the rook on a8 free to take.',
+            miss: 'Look for a knight move that checks the king and attacks the rook at the same time.',
+          },
+          {
+            label: 'Pin',
+            fen: '4k3/pp3ppp/8/4q3/8/8/PP3PPP/R4K2 w - - 0 1',
+            from: 'a1',
+            to: 'e1',
+            prompt:
+              "<b>Pin: freeze the queen against the king.</b><br>You're White. Line up your rook with Black's queen and king.",
+            hint1:
+              '<b>Notice the queen on e5 sits directly in front of the king on e8.</b><br>Move your rook onto the e-file.',
+            ok: '<b>Pinned: Re1.</b><br>The Black queen cannot leave the e-file without exposing the king, and your king protects e1.',
+            miss: 'Bring your rook to the e-file so the queen is pinned in front of the Black king.',
+          },
+          {
+            label: 'Checkmate',
+            fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+            from: 'd1',
+            to: 'd8',
+            prompt:
+              "<b>Back-rank checkmate.</b><br>You're White. Deliver checkmate in one move while Black's own pawns trap the king.",
+            hint1:
+              '<b>Black\u2019s king cannot step forward onto the 7th rank.</b><br>Slide your rook all the way to the top row.',
+            ok: '<b>Checkmate: Rd8#.</b><br>Black\u2019s own pawns block every escape square — a classic back-rank mate.',
+            miss: 'Slide your rook to the 8th rank to give check along the back row.',
+          },
+        ];
+
+        let idx = 0,
+          done = false,
+          help = 0;
+        const game = new Chess(DRILLS[0].fen);
+        const b = Board($('bd'), {
+          at: readFen(DRILLS[0].fen),
+          targets: (s) => (done ? [] : game.moves({ square: s, verbose: true }).map((m) => m.to)),
+          move,
+        });
+
+        $('chips').innerHTML = DRILLS.map(
+          (d, i) =>
+            `<label><input type="radio" name="drill" value="${i}"${i === 0 ? ' checked' : ''}><span>${d.label}</span></label>`
+        ).join('');
+
+        function load(i) {
+          idx = i;
+          done = false;
+          help = 0;
+          const d = DRILLS[idx];
+          game.load(d.fen);
+          b.arrows([]);
+          b.set(readFen(d.fen), { still: true });
+          $('msg').innerHTML = d.prompt;
+          $('hint').textContent = 'Show a hint';
+          const r = $('chips').querySelector(`input[value="${i}"]`);
+          if (r) r.checked = true;
+        }
+
+        function move(from, to, still) {
+          const d = DRILLS[idx];
+          const m = game.move({ from, to, promotion: 'q' });
+          if (from === d.from && to === d.to) {
+            done = true;
+            b.arrows([]);
+            b.set(readFen(game.fen()), { from, to, still });
+            $('msg').innerHTML = d.ok;
+            $('hint').textContent = 'Try again';
+            return;
+          }
+          game.undo();
+          b.redraw();
+          $('msg').innerHTML = `<b>Not ${m.san}. Try again.</b><br>${d.miss}`;
+          if (!calm) {
+            $('bd').classList.remove('no');
+            void $('bd').offsetWidth;
+            $('bd').classList.add('no');
+          }
+        }
+
+        $('chips').addEventListener('change', (e) => load(+e.target.value));
+        $('next').onclick = () => load((idx + 1) % DRILLS.length);
+        $('hint').onclick = () => {
+          const d = DRILLS[idx];
+          if (done) return load(idx);
+          if (!help++) {
+            $('msg').innerHTML = d.hint1;
+            $('hint').textContent = 'Show the move';
+          } else {
+            b.arrows([{ from: d.from, to: d.to, color: '#5bd08a' }]);
+            $('msg').innerHTML =
+              '<b>Follow the green arrow.</b><br>Play that move on the board to complete the drill.';
+          }
+        };
+
+        load(0);
+      }
+    </script>
+    <script src="cms-core.js"></script>
+    <script src="cms.js"></script>
+  </body>
+</html>
