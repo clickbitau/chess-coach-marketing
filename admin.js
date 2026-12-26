@@ -7,6 +7,7 @@
     ['coach', 'Coach'],
     ['puzzles', 'Puzzles'],
     ['opponents', 'Opponents'],
+    ['guides', 'Chess guides'],
     ['privacy', 'Privacy'],
     ['download', 'Download'],
   ];

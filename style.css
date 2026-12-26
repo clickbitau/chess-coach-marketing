@@ -182,6 +182,7 @@ summary {
   display: block;
   padding: 11px 10px;
   text-decoration: none;
+  white-space: nowrap;
 }
 .top li a:hover {
   text-decoration: underline;
@@ -192,6 +193,18 @@ summary {
 }
 header {
   border-bottom: 1px solid var(--line);
+}
+@media (max-width: 960px) {
+  .top {
+    column-gap: 18px;
+  }
+  .top ul {
+    gap: 2px;
+  }
+  .top li a {
+    padding: 11px 6px;
+    font-size: 16.5px;
+  }
 }
 @media (max-width: 760px) {
   .top {
@@ -205,12 +218,13 @@ header {
   .top ul {
     order: 3;
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0;
+    gap: 0 8px;
   }
   .top li a {
     padding: 11px 4px;
-    font-size: 17px;
+    font-size: 16.5px;
   }
   .top .btn {
     min-height: 44px;
@@ -518,6 +532,13 @@ footer {
   padding-block: 20px 26px;
   font-size: 16px;
   color: #cdd5e0;
+}
+.copy a {
+  color: #fff;
+  text-decoration-color: #5d6879;
+}
+.copy a:hover {
+  text-decoration-color: #fff;
 }
 .edit {
   display: inline-flex;
