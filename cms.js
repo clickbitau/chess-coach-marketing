@@ -3,7 +3,7 @@
   const DEFAULTS = {
     web: 'https://chesscoach.clickbit.com.au',
     ios: '',
-    android: '',
+    android: 'https://play.google.com/store/apps/details?id=au.clickbit.chesscoach',
     email: 'info@clickbit.com.au',
   };
   const page = document.body.dataset.page,

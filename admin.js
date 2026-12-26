@@ -615,7 +615,11 @@
         textContent: 'Once a store link is in, every badge on the website opens it.',
       }),
       s('ios', 'App Store link', '', 'https://apps.apple.com/…'),
-      s('android', 'Google Play link', '', 'https://play.google.com/store/apps/…'),
+      s(
+        'android',
+        'Google Play link',
+        'https://play.google.com/store/apps/details?id=au.clickbit.chesscoach'
+      ),
       s('web', 'Browser version link', 'https://chesscoach.clickbit.com.au'),
       s('email', 'Contact email', 'info@clickbit.com.au'),
     ];
